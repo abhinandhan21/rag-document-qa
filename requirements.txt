@@ -1,0 +1,21 @@
+# Core RAG components (all run locally, no paid API key required)
+sentence-transformers>=2.7.0
+chromadb>=0.5.0
+transformers>=4.41.0
+torch>=2.2.0
+pypdf>=4.2.0
+
+# Config / environment
+python-dotenv>=1.0.1
+
+# Demo UI
+gradio>=4.31.0
+
+# Optional upgraded generation backend (only used if ANTHROPIC_API_KEY is set)
+anthropic>=0.28.0
+
+# Note: this project intentionally does NOT depend on LangChain. Ingestion,
+# chunking, and the retriever are implemented directly on top of
+# sentence-transformers + chromadb (see src/ingest.py, src/retriever.py) for
+# transparency and to keep the dependency surface small. fastapi/uvicorn are
+# not required since the demo UI is Gradio (see app/gradio_app.py).
